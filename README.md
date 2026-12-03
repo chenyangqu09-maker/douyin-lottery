@@ -1,5 +1,7 @@
 # 抽奖工具
 
+> 线上地址：**https://chenyangqu09-maker.github.io/douyin-lottery/**（GitHub Pages，永久有效）
+
 给直播间用的抽奖小工具：粘名单 → 转盘开奖 → 记记录 → 导出 CSV。
 纯前端，双击 `index.html` 就能用；也可以一键变成一个所有人能打开的网址。
 
