@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>抽奖工具</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>抽奖工具</h1>
+    <span class="stat" id="stat">共 0 轮 · 0 人次</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="exportBtn">导出 CSV</button>
+    <button class="btn" id="clearHistoryBtn">清空记录</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="panel names-panel">
+    <div class="panel-head">
+      <h2>参与名单</h2>
+      <span class="count" id="nameCount">0 人</span>
+    </div>
+    <div class="add-row">
+      <input id="quickAdd" type="text" placeholder="多个昵称用逗号或空格隔开" maxlength="200" spellcheck="false">
+      <button class="btn btn-sm" id="quickAddBtn" type="button">添加</button>
+    </div>
+    <textarea id="namesInput" spellcheck="false"
+      placeholder="也可以直接把名单粘进来，每行一个昵称&#10;&#10;小满不满&#10;阿柚&#10;夜航船"></textarea>
+    <div class="panel-foot">
+      <button class="btn btn-sm" id="dedupeBtn">去重</button>
+      <button class="btn btn-sm" id="sampleBtn">填入示例</button>
+      <button class="btn btn-sm" id="clearNamesBtn">清空</button>
+      <span class="dup-hint" id="dupHint"></span>
+    </div>
+  </section>
+
+  <section class="panel draw-panel">
+    <div class="settings">
+      <label class="field">
+        <span>奖项</span>
+        <input id="prizeInput" value="一等奖" maxlength="12" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>抽几人</span>
+        <input id="countInput" type="number" min="1" max="50" value="1">
+      </label>
+      <label class="field">
+        <span>转盘时长</span>
+        <select id="durationSelect">
+          <option value="5">5 秒</option>
+          <option value="8" selected>8 秒</option>
+          <option value="12">12 秒</option>
+          <option value="18">18 秒</option>
+          <option value="25">25 秒</option>
+        </select>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="noRepeat" checked>
+        <span>中奖后不再参与</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="effectsToggle" checked>
+        <span>中奖特效</span>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="soundToggle" checked>
+        <span>中奖音效</span>
+      </label>
+    </div>
+
+    <div class="wheel-area" id="wheelArea">
+      <div class="wheel-holder" id="wheelHolder">
+        <canvas id="wheel"></canvas>
+        <div class="wheel-pointer"></div>
+        <button class="wheel-hub" id="hubBtn" type="button">开始</button>
+      </div>
+    </div>
+
+    <button class="draw-btn" id="drawBtn">开始抽奖</button>
+    <div class="draw-meta">
+      <span id="poolInfo">可抽 0 人</span>
+      <span class="kbd-tip">按空格也能抽</span>
+    </div>
+
+    <div class="result">
+      <div class="result-empty" id="resultEmpty">抽奖结果显示在这里</div>
+      <div class="result-body" id="resultBody" hidden>
+        <div class="result-head">
+          <span class="result-prize" id="resultPrize">一等奖</span>
+          <span class="result-time" id="resultTime"></span>
+          <button class="btn btn-sm" id="copyBtn">复制</button>
+        </div>
+        <div class="result-names" id="resultNames"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel history-panel">
+    <div class="panel-head">
+      <h2>中奖记录</h2>
+      <span class="count" id="historyCount">0 条</span>
+    </div>
+    <div class="history-list" id="historyList"></div>
+    <div class="history-empty" id="historyEmpty">还没有开奖记录</div>
+  </section>
+
+</main>
+
+<div class="banner" id="banner" hidden role="status" aria-live="polite">
+  <span class="banner-emoji">🎉</span>
+  <div class="banner-body">
+    <div class="banner-title">恭喜中奖</div>
+    <div class="banner-line">
+      <b id="bannerPrize">一等奖</b>
+      <span id="bannerNames"></span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
